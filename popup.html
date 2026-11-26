@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 280px; font-family: -apple-system, system-ui, sans-serif; margin: 0; padding: 14px; background:#1e1e1e; color:#eee; }
+    h1 { font-size: 14px; margin: 0 0 8px; display:flex; align-items:center; gap:6px; }
+    .dot { width:9px; height:9px; border-radius:50%; background:#888; display:inline-block; flex:0 0 auto; }
+    .dot.ok { background:#3fb950; } .dot.bad { background:#f85149; }
+    #status { font-size:11px; color:#aaa; margin-bottom:10px; min-height:14px; }
+    button { width:100%; padding:9px; border:0; border-radius:7px; font-size:13px; cursor:pointer; margin-bottom:8px; }
+    #network { font-size: 11px; color: #aaa; margin: 0 0 10px; }
+    button:disabled { opacity: .5; cursor: default; }
+    .primary { background:#2f6fed; color:#fff; } .primary:hover{ background:#4480ff; }
+    .ghost { background:#333; color:#ddd; } .ghost:hover{ background:#3d3d3d; }
+    .danger { background:#5a1f22; color:#ffb3b3; } .danger:hover{ background:#7a2a2e; }
+    details { margin-top:4px; } summary { cursor:pointer; font-size:12px; color:#9aa; outline:none; }
+    .row { display:flex; gap:6px; margin:6px 0; }
+    .row label { flex:0 0 74px; font-size:12px; align-self:center; color:#bbb; }
+    .row input { flex:1; padding:6px; border-radius:6px; border:1px solid #444; background:#2a2a2a; color:#eee; font-size:12px; }
+    #saveMsg, #trackerMsg { font-size:11px; color:#3fb950; min-height:13px; }
+  </style>
+</head>
+<body>
+  <h1><span id="dot" class="dot"></span> qbt-remote qBittorrent</h1>
+  <div id="status" role="status">Проверяю сеть и статус…</div>
+  <p id="network">Только доверенная Wi-Fi сеть</p>
+
+  <button id="power" class="ghost" disabled>Питание qBittorrent</button>
+  <button id="openWebui" class="primary" disabled>Открыть панель закачек</button>
+
+  <details id="settings">
+    <summary>Настройки входа</summary>
+    <div class="row"><label>Логин</label><input id="username" type="text" placeholder="admin"></div>
+    <div class="row"><label>Пароль</label><input id="password" type="password" placeholder="••••••"></div>
+    <div class="row"><label for="tracker">Трекер</label><input id="tracker" type="url" placeholder="https://трекер"></div>
+    <button id="allowTracker" class="ghost">Разрешить загрузку с трекера</button>
+    <div id="trackerMsg" role="status"></div>
+    <button id="save" class="ghost">Сохранить</button>
+    <div id="saveMsg"></div>
+  </details>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

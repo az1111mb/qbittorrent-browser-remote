@@ -1,0 +1,9 @@
+config.js
+native-config.json
+connection-settings.private.json
+.env*
+*.log
+__pycache__/
+.DS_Store
+*.pem
+*.key

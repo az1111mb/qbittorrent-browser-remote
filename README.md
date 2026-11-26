@@ -1,2 +1,33 @@
-# qbittorrent-browser-remote
-Chrome extension for a home qBittorrent server: send torrents, check status and control startup.
+# qBittorrent Remote
+
+Chrome Manifest V3 на macOS для домашнего Windows-сервера с qBittorrent. Исходная версия 4.4.1.
+
+- Отправка magnet и .torrent через ПКМ по ссылке.
+- Загрузка .torrent с cookies браузера после разрешения для трекера; резервная отправка URL серверу.
+- Статус по SSH, запуск через Windows Scheduled Task, выключение через WebUI с повторным нажатием.
+- Проверка доверенного SSID, подсети /24 и прямого Wi-Fi маршрута.
+- Нет фонового опроса и скриптов на открываемых сайтах.
+
+## Установка
+
+1. Скопировать `config.example.js` в `config.js`, задать URL WebUI. В manifest.json заменить пример host_permissions на адрес своего сервера.
+2. Скопировать native-config.example.json в native-config.json и задать SSID, подсеть /24, IPv4 сервера, пользователя SSH, имя Scheduled Task. WebUI ожидается на порту 8080.
+3. На сервере заранее настроить SSH по ключу и Scheduled Task для запуска qBittorrent в активном пользовательском сеансе. На Mac проверить SSH и доверенный known_hosts. Приватные ключи не копировать в проект.
+4. Установить Python 3; в shebang qbt-native-host.py указать абсолютный путь к Python. Выполнить chmod +x qbt-native-host.py. native-config.json должен лежать рядом с помощником.
+5. В chrome://extensions включить режим разработчика, загрузить папку проекта, скопировать ID расширения.
+6. По native-host.example.json создать ~/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.example.qbt_remote.json. Задать абсолютный путь помощника и точный ID расширения.
+7. В окне расширения сохранить логин и пароль WebUI. Для трекера указать URL и предоставить доступ.
+
+Адреса 192.0.2.0/24 — примеры для документации, требуют замены.
+
+## Передача настроек
+
+Получатель должен находиться в той же доверенной Wi-Fi сети. Текущая проверка блокирует удалённый доступ через Интернет и VPN. Его SSH-ключ должен быть отдельно разрешён на сервере; одного файла настроек недостаточно для SSH. ID расширения и абсолютный путь помощника индивидуальны для каждой установки.
+
+Приватный файл connection-settings.private.json можно применить командой `python3 apply-settings.py /path/to/connection-settings.private.json`. Затем перезагрузить расширение. Логин и пароль WebUI вводятся вручную в окне расширения.
+
+## Данные
+
+Логин и пароль WebUI хранятся локально в chrome.storage.local без шифрования самим расширением. Cookies используются браузером для загрузки с разрешённого трекера. Телеметрии нет. Личные конфиги исключены через .gitignore. Не публикуйте настройки подключения, cookie, SSH-ключи и профиль браузера.
+
+Неиспользуемый content script и старый тест с реквизитами реального сервера исключены. Проверка в реальном браузере с сервером после обезличивания не проводилась.

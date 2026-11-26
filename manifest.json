@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "qBittorrent Remote",
+  "version": "4.4.1",
+  "description": "Отправка magnet и torrent на домашний сервер, статус и управление запуском.",
+  "minimum_chrome_version": "102",
+  "permissions": [
+    "contextMenus",
+    "notifications",
+    "storage",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "http://192.0.2.10:8080/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "qbt-remote qBittorrent",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

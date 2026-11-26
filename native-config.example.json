@@ -1,0 +1,9 @@
+{
+  "allowed_wifi": [
+    "YOUR_WIFI"
+  ],
+  "subnet": "192.0.2.0/24",
+  "target": "192.0.2.10",
+  "ssh_user": "YOUR_USER",
+  "windows_task": "qbt_start"
+}

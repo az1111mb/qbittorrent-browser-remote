@@ -1,0 +1,9 @@
+{
+  "name": "com.example.qbt_remote",
+  "description": "qBittorrent Remote",
+  "path": "/ABSOLUTE/PATH/qbt-native-host.py",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://YOUR_EXTENSION_ID/"
+  ]
+}
